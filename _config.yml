@@ -1,3 +1,28 @@
-theme: jekyll-theme-cayman
 title: Guia Financeiro e Ético para Carreiras em Computação
 description: Um recurso completo para estudantes e profissionais de computação que desejam tomar decisões informadas sobre carreira
+url: https://lucasdoreac.github.io
+baseurl: /guia-financeiro-etico-computacao
+repositorio: https://github.com/Lucasdoreac/guia-financeiro-etico-computacao
+
+# Sem tema remoto: as páginas em Markdown usam _layouts/default.html, com o mesmo cabeçalho,
+# navegação e styles.css das páginas em HTML (linguagem visual da home do Lucas).
+markdown: kramdown
+kramdown:
+  input: GFM
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# Estas fontes .md têm uma página .html com o mesmo nome, que é a publicada; ficam fora do build
+# para não haver duas saídas no mesmo endereço.
+exclude:
+  - README.md
+  - carreiras/ciberseguranca.md
+  - carreiras/ciencia-dados-analytics.md
+  - carreiras/desenvolvimento-web-mobile.md
+  - carreiras/devops-cloud.md
+  - carreiras/inteligencia-artificial.md
+  - etico/consideracoes-eticas.md
+  - recursos/recursos-aprendizado.md

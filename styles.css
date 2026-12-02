@@ -175,3 +175,15 @@ footer a { padding-block: .75rem; }
 @media (pointer: coarse) {
   .more-info, .content-container p > a:only-child { display: inline-block; padding-block: .6rem; }
 }
+
+/* ---- páginas em Markdown (_layouts/default.html): tabelas, citações e código no mesmo papel ---- */
+.content-container table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0 2rem; font-size: .9375rem; }
+.content-container th, .content-container td { text-align: left; vertical-align: top; padding: .6rem 1.25rem .6rem 0; border-bottom: 1px dotted var(--linha); }
+.content-container th { font-family: var(--titulo); font-weight: 700; border-bottom: 4px double var(--tinta); white-space: nowrap; }
+.content-container td:last-child, .content-container th:last-child { padding-right: 0; }
+.content-container blockquote { margin: 1.5rem 0; padding: .1rem 0 .1rem 1.25rem; border-left: 3px solid var(--marca); color: var(--apagado); }
+.content-container code { font: .9em/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: color-mix(in srgb, var(--linha) 45%, transparent); padding: .1em .3em; border-radius: 3px; }
+.content-container pre { overflow-x: auto; padding: 1rem 1.25rem; border-left: 3px solid var(--carimbo); background: color-mix(in srgb, var(--linha) 35%, transparent); }
+.content-container pre code { background: none; padding: 0; }
+.content-container hr { border: 0; border-top: 1px solid var(--linha); margin: 2.5rem 0; }
+.content-container { overflow-wrap: break-word; }

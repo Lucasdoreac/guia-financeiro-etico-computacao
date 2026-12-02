@@ -1,0 +1,55 @@
+{%- assign secao = page.path | split: "/" | first -%}
+{%- case secao -%}
+  {%- when "carreiras" -%}{%- assign ancora = "areas" -%}{%- assign rotulo = "Áreas" -%}
+  {%- when "financeiro" -%}{%- assign ancora = "financeiro" -%}{%- assign rotulo = "Perspectivas Financeiras" -%}
+  {%- when "etico" -%}{%- assign ancora = "etico" -%}{%- assign rotulo = "Considerações Éticas" -%}
+  {%- when "recursos" -%}{%- assign ancora = "recursos" -%}{%- assign rotulo = "Recursos" -%}
+  {%- else -%}{%- assign ancora = "home" -%}{%- assign rotulo = "o início" -%}
+{%- endcase -%}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }}{% else %}{{ content | split: "</h1>" | first | split: ">" | last | strip_html | strip }}{% endif %} - Guia Financeiro e Ético</title>
+    <meta name="color-scheme" content="light dark">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+        <h1>Guia Financeiro e Ético para Carreiras em Computação</h1>
+        <p>Tome decisões de carreira informadas considerando aspectos financeiros e éticos</p>
+    </header>
+
+    <nav aria-label="Seções do guia">
+        <ul>
+            <li><a href="{{ '/index.html' | relative_url }}">Início</a></li>
+            <li><a href="{{ '/index.html#areas' | relative_url }}"{% if ancora == "areas" %} class="active" aria-current="true"{% endif %}>Áreas da Computação</a></li>
+            <li><a href="{{ '/index.html#financeiro' | relative_url }}"{% if ancora == "financeiro" %} class="active" aria-current="true"{% endif %}>Perspectivas Financeiras</a></li>
+            <li><a href="{{ '/index.html#etico' | relative_url }}"{% if ancora == "etico" %} class="active" aria-current="true"{% endif %}>Considerações Éticas</a></li>
+            <li><a href="{{ '/index.html#tendencias' | relative_url }}">Tendências</a></li>
+            <li><a href="{{ '/index.html#recursos' | relative_url }}"{% if ancora == "recursos" %} class="active" aria-current="true"{% endif %}>Recursos</a></li>
+        </ul>
+    </nav>
+
+    <main id="conteudo">
+        <a href="{{ '/index.html#' | append: ancora | relative_url }}" class="back-button">← Voltar para {{ rotulo }}</a>
+
+        <div class="content-container">
+{{ content }}
+        </div>
+    </main>
+
+    <footer>
+        <p>Guia Financeiro e Ético para Carreiras em Computação &copy; 2025</p>
+        <p>
+            <a href="{{ site.repositorio }}">Ver no GitHub</a> |
+            <a href="https://lucasdoreac.github.io/teste-vocacional-computacao/">Teste Vocacional para Computação</a>
+        </p>
+    </footer>
+</body>
+</html>
