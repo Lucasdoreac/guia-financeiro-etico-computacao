@@ -1,433 +1,177 @@
-/* Estilos Gerais */
+/* Guia Financeiro e Ético: a mesma família da home (lucasdoreac.github.io), com cara de livro-caixa.
+   Uma ideia só: as faixas salariais viram lançamentos de um livro-caixa, com pontilhado até o valor
+   e o traço duplo de "total" sob os títulos. O resto é papel, tinta e marca-texto. */
+
 :root {
-    --primary-color: #2563eb;
-    --secondary-color: #10b981;
-    --accent-color: #7c3aed;
-    --light-gray: #f3f4f6;
-    --dark-gray: #374151;
-    --text-color: #1e293b;
-    --white: #ffffff;
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --radius: 8px;
-    --transition: all 0.3s ease;
+  color-scheme: light dark;
+  --papel-claro: #eceff3;   --papel-escuro: #151a23;
+  --tinta-claro: #1b2030;   --tinta-escuro: #e4e7ee;
+  --apagado-claro: #4d5568; --apagado-escuro: #a3aaba;
+  --carimbo-claro: #2a47b0; --carimbo-escuro: #9db0ff;
+  --marca-claro: #f2e05c;   --marca-escuro: #6b6216;
+  --linha-claro: #c9cfd9;   --linha-escuro: #2d3442;
+  --arquivo-claro: #2c6650; --arquivo-escuro: #7fd1ad;
+
+  --papel: var(--papel-claro); --tinta: var(--tinta-claro); --apagado: var(--apagado-claro);
+  --carimbo: var(--carimbo-claro); --marca: var(--marca-claro); --linha: var(--linha-claro);
+  --arquivo: var(--arquivo-claro);
+  @media (prefers-color-scheme: dark) {
+    --papel: var(--papel-escuro); --tinta: var(--tinta-escuro); --apagado: var(--apagado-escuro);
+    --carimbo: var(--carimbo-escuro); --marca: var(--marca-escuro); --linha: var(--linha-escuro);
+    --arquivo: var(--arquivo-escuro);
+  }
+
+  --texto: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --titulo: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --medida: 64ch;
+  accent-color: var(--carimbo);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
+html { background: var(--papel); }
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    line-height: 1.6;
-    color: var(--text-color);
-    background-color: #f9fafb;
+  margin: 0; color: var(--tinta); background: var(--papel);
+  font: 1.0625rem/1.65 var(--texto); font-size-adjust: from-font;
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--marca); color: var(--tinta); }
+a { color: var(--carimbo); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--carimbo); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+p { max-width: var(--medida); }
 
-a {
-    color: var(--primary-color);
-    text-decoration: none;
-    transition: var(--transition);
+.pular { position: absolute; left: -9999px; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--tinta); color: var(--papel); padding: .75rem 1rem; z-index: 9; }
+
+/* ---- cabeçalho: título do caderno com traço duplo de total ---- */
+body > header, body > nav, main, footer { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+body > header { padding-block: clamp(2rem, 5vw, 3.5rem) 1.25rem; border-bottom: 4px double var(--tinta); }
+body > header h1 {
+  font: 800 clamp(2rem, 1.1rem + 3.6vw, 3.6rem)/1.05 var(--titulo); letter-spacing: -.025em;
+  font-variation-settings: "opsz" 96; margin: 0 0 .75rem; max-width: 20ch;
 }
+body > header p { margin: 0; color: var(--apagado); font-size: 1.125rem; }
 
-a:hover {
-    color: #1d4ed8;
+/* ---- navegação: a seção aberta leva marca-texto ---- */
+body > nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: .75rem 0; list-style: none; border-bottom: 1px solid var(--linha); }
+body > nav a {
+  display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: .2rem;
+  color: var(--tinta); text-decoration: none; font-weight: 700;
 }
+body > nav a:hover { text-decoration: underline; }
+body > nav a.active { background: linear-gradient(var(--marca), var(--marca)) 0 72% / 100% .5em no-repeat; }
 
-/* Header */
-header {
-    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    color: white;
-    padding: 2rem 1rem;
-    text-align: center;
-}
+/* ---- seções (o script mostra uma por vez) ---- */
+main { padding-block: clamp(2rem, 5vw, 3.5rem) 1rem; }
+main > section { display: none; }
+main > section.active-section { display: block; }
+section h2 { font: 700 clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem)/1.12 var(--titulo); letter-spacing: -.015em; margin: 0 0 .75rem; }
+section h3 { font: 650 1.3rem/1.25 var(--titulo); margin: 0 0 .5rem; }
+section h4 { font: 700 1.0625rem/1.35 var(--texto); margin: 0 0 .3rem; }
+.intro-text { color: var(--apagado); font-size: 1.125rem; margin: 0 0 2rem; }
 
-header h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.5rem;
-}
-
-header p {
-    font-size: 1.1rem;
-    max-width: 800px;
-    margin: 0 auto;
-    opacity: 0.9;
-}
-
-/* Navegação */
-nav {
-    background-color: var(--white);
-    box-shadow: var(--shadow);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-nav ul {
-    display: flex;
-    justify-content: center;
-    list-style: none;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-}
-
-nav li {
-    padding: 1rem 0;
-}
-
-nav a {
-    padding: 1rem;
-    color: var(--dark-gray);
-    font-weight: 500;
-    position: relative;
-}
-
-nav a:hover {
-    color: var(--primary-color);
-}
-
-nav a.active {
-    color: var(--primary-color);
-}
-
-nav a.active::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 1rem;
-    right: 1rem;
-    height: 3px;
-    background-color: var(--primary-color);
-    border-radius: 3px 3px 0 0;
-}
-
-/* Layout Principal */
-main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-}
-
-section {
-    margin-bottom: 3rem;
-    display: none;
-}
-
-section.active-section {
-    display: block;
-}
-
-/* Seção Hero */
-.hero {
-    text-align: center;
-    padding: 3rem 1rem;
-    margin-bottom: 2rem;
-    background-color: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
+/* início */
+.hero { padding-block: 0 clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--linha); }
 .hero h2 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    color: var(--primary-color);
+  font-size: clamp(2.2rem, 1.2rem + 4vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; max-width: 14ch;
+  font-variation-settings: "opsz" 96;
 }
+.hero h2 { display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background: linear-gradient(var(--marca), var(--marca)) 0 88% / 100% .3em no-repeat; }
+.hero p { font-size: 1.1875rem; margin: 1.5rem 0 2rem; }
 
-.hero p {
-    max-width: 800px;
-    margin: 0 auto 2rem;
-    font-size: 1.1rem;
-}
-
-.cta-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
+.cta-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
 .cta-button {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background-color: var(--primary-color);
-    color: white;
-    border-radius: var(--radius);
-    font-weight: 500;
-    transition: var(--transition);
+  display: inline-flex; align-items: center; min-block-size: 2.75rem; padding: .7rem 1.2rem;
+  font-weight: 700; color: var(--papel); background: var(--tinta); text-decoration: none; border-radius: 4px;
 }
+.cta-button:hover { background: var(--carimbo); color: var(--papel); }
+.cta-buttons .cta-button + .cta-button { color: var(--tinta); background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.cta-buttons .cta-button + .cta-button:hover { background: var(--marca); }
 
-.cta-button:hover {
-    background-color: #1d4ed8;
-    color: white;
-    transform: translateY(-2px);
-}
+.overview { padding-top: clamp(2rem, 5vw, 3rem); }
+.overview h3 { font-size: 1.15rem; color: var(--apagado); font-family: var(--texto); font-weight: 700; margin-bottom: 1.25rem; }
+.card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; }
+.card { padding-block: 1.1rem 1.4rem; border-top: 1px solid var(--tinta); }
+.card h4 { font: 700 1.25rem/1.25 var(--titulo); margin-bottom: .4rem; }
+.card p { margin: 0; color: var(--apagado); }
 
-/* Botões específicos por seção */
-.ethical-cta .cta-button {
-    background-color: var(--accent-color);
-}
+/* áreas: verbetes do índice */
+.areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 2.5rem; }
+.area-item { padding-block: 1.25rem 1.5rem; border-top: 1px dashed var(--linha); }
+.area-item p { margin: 0 0 .6rem; }
+.more-info { font-weight: 700; }
 
-.ethical-cta .cta-button:hover {
-    background-color: #6d28d9;
-}
-
-.resources-cta .cta-button {
-    background-color: var(--secondary-color);
-}
-
-.resources-cta .cta-button:hover {
-    background-color: #059669;
-}
-
-/* Cards na Página Inicial */
-.overview h3 {
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 1.5rem;
-}
-
-.card-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-}
-
-.card {
-    background-color: var(--white);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-.card .icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-}
-
-.card h4 {
-    font-size: 1.2rem;
-    margin-bottom: 0.75rem;
-    color: var(--dark-gray);
-}
-
-/* Seções Comuns */
-section h2 {
-    font-size: 1.8rem;
-    margin-bottom: 0.5rem;
-    color: var(--primary-color);
-}
-
-.intro-text {
-    font-size: 1.1rem;
-    max-width: 800px;
-    margin-bottom: 2rem;
-}
-
-/* Áreas da Computação */
-.areas-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-}
-
-.area-item {
-    background-color: var(--white);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-}
-
-.area-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-.area-item h3 {
-    color: var(--primary-color);
-    margin-bottom: 0.75rem;
-    font-size: 1.3rem;
-}
-
-.area-item p {
-    margin-bottom: 1rem;
-}
-
-.more-info {
-    display: inline-block;
-    font-weight: 500;
-}
-
-/* Seção Financeira */
-.filter-container {
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
+/* ---- financeiro: o livro-caixa ---- */
+.filter-container { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 2rem; }
+.filter-container label { font-weight: 700; }
 .filter-container select {
-    padding: 0.5rem;
-    border-radius: var(--radius);
-    border: 1px solid #d1d5db;
-    background-color: var(--white);
-    font-family: inherit;
+  font: inherit; color: var(--tinta); background: var(--papel); min-block-size: 2.75rem;
+  padding: .45rem 2.2rem .45rem .75rem; border: 1.5px solid var(--tinta); border-radius: 4px;
+}
+.financial-tables { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+.financial-card { container-type: inline-size; max-width: 52rem; }
+.financial-card h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); padding-bottom: .5rem; margin-bottom: .25rem; border-bottom: 4px double var(--tinta); }
+.financial-card h4 { margin: 1.5rem 0 .25rem; font-size: 1rem; color: var(--apagado); }
+.financial-card ul { list-style: none; margin: 0; padding: 0; }
+.financial-card li { padding: .5rem 0; border-bottom: 1px solid var(--linha); max-width: var(--medida); }
+.financial-card li:last-child { border-bottom: 0; }
+
+.livro-caixa li { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .5rem; max-width: none; border-bottom: 0; padding: .35rem 0; }
+.livro-caixa .guia { border-bottom: 2px dotted var(--linha); transform: translateY(-.3em); }
+.livro-caixa .valor { font-weight: 700; color: var(--arquivo); font-variant-numeric: tabular-nums; text-align: right; }
+@container (max-width: 30rem) {
+  .livro-caixa li { grid-template-columns: 1fr; gap: 0; border-bottom: 1px dotted var(--linha); }
+  .livro-caixa .guia { display: none; }
+  .livro-caixa .valor { text-align: left; }
 }
 
-.financial-tables {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-}
+/* ---- ético, recursos ---- */
+.ethical-content, .resources-container { max-width: var(--medida); }
+.ethical-content ul, .resources-container ul { padding-left: 1.2rem; margin: .5rem 0 1.75rem; }
+.ethical-content li, .resources-container li { margin-bottom: .35rem; }
+.ethical-content li::marker, .resources-container li::marker { color: var(--apagado); }
 
-.financial-card {
-    background-color: var(--white);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-}
+/* ---- tendências: três colunas do caderno ---- */
+.trends-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 2.5rem; }
+.trend-section { border-top: 4px double var(--tinta); padding-top: 1rem; }
+.trend-section h3 { font-size: 1.15rem; margin-bottom: .75rem; }
+.trend-list { list-style: none; margin: 0; padding: 0; }
+.trend-list li { padding: .55rem 0; border-bottom: 1px dashed var(--linha); }
+.trend-list li:last-child { border-bottom: 0; }
 
-.financial-card h3 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-    border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 0.5rem;
+/* ---- páginas internas (carreiras, ético, recursos) ---- */
+.back-button {
+  display: inline-flex; align-items: center; min-block-size: 2.75rem; margin-bottom: 1.5rem;
+  font-weight: 700; color: var(--tinta); text-decoration: none;
 }
-
-.financial-card h4 {
-    margin: 1.5rem 0 0.5rem;
-    color: var(--dark-gray);
-    font-size: 1.1rem;
+.back-button:hover { text-decoration: underline; }
+.content-container { max-width: 46rem; }
+.content-container h1 {
+  font: 800 clamp(2.1rem, 1.3rem + 3.2vw, 3.4rem)/1.05 var(--titulo); letter-spacing: -.025em;
+  font-variation-settings: "opsz" 96; margin: 0 0 1.5rem;
 }
-
-.financial-card ul {
-    list-style: none;
+.content-container h2 {
+  font: 700 clamp(1.45rem, 1.15rem + 1vw, 1.85rem)/1.15 var(--titulo); letter-spacing: -.01em;
+  margin: 3rem 0 1rem; padding-bottom: .4rem; border-bottom: 4px double var(--tinta);
 }
+.content-container h3 { font: 650 1.2rem/1.3 var(--titulo); margin: 2rem 0 .6rem; }
+.content-container h4 { font: 700 1.0625rem/1.35 var(--texto); margin: 1.5rem 0 .4rem; }
+.content-container p { margin: 0 0 1rem; }
+.content-container ul, .content-container ol { padding-left: 1.3rem; margin: 0 0 1.5rem; max-width: var(--medida); }
+.content-container li { margin-bottom: .45rem; }
+.content-container li::marker { color: var(--apagado); }
+.content-container strong { font-weight: 700; }
 
-.financial-card li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #f3f4f6;
-}
+/* ---- rodapé ---- */
+footer { margin-top: clamp(3rem, 6vw, 5rem); padding-block: 2rem 3rem; border-top: 1px solid var(--linha); color: var(--apagado); }
+footer p { margin: 0 0 .4rem; }
+footer a { color: var(--tinta); }
 
-.financial-card li:last-child {
-    border-bottom: none;
-}
-
-/* Seção Tendências */
-.trends-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-}
-
-.trend-section {
-    background-color: var(--white);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-}
-
-.trend-section h3 {
-    color: var(--primary-color);
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-    border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 0.5rem;
-}
-
-.trend-list li {
-    margin-bottom: 0.75rem;
-    border-bottom: 1px solid #f3f4f6;
-    padding-bottom: 0.75rem;
-}
-
-.trend-list li:last-child {
-    margin-bottom: 0;
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-/* Seção de Recursos e Ética */
-.ethical-content, .resources-container {
-    background-color: var(--white);
-    border-radius: var(--radius);
-    padding: 2rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 2rem;
-}
-
-.ethical-content ul, .resources-container ul {
-    list-style: disc;
-    margin-left: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.ethical-content li, .resources-container li {
-    margin-bottom: 0.5rem;
-}
-
-.ethical-cta, .resources-cta {
-    margin-top: 1.5rem;
-}
-
-/* Rodapé */
-footer {
-    background-color: var(--dark-gray);
-    color: var(--white);
-    text-align: center;
-    padding: 2rem 1rem;
-    margin-top: 3rem;
-}
-
-footer a {
-    color: #d1d5db;
-}
-
-footer a:hover {
-    color: var(--white);
-}
-
-/* Responsividade */
-@media (max-width: 768px) {
-    nav ul {
-        flex-wrap: wrap;
-    }
-    
-    nav li {
-        flex: 1 1 33.333%;
-        text-align: center;
-    }
-    
-    .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .cta-button {
-        width: 100%;
-        max-width: 300px;
-    }
-}
-
-@media (max-width: 480px) {
-    nav li {
-        flex: 1 1 50%;
-    }
-    
-    .hero h2 {
-        font-size: 1.8rem;
-    }
-    
-    section h2 {
-        font-size: 1.6rem;
-    }
+/* área de toque de 44 px sem tirar o link da frase */
+footer a { padding-block: .75rem; }
+@media (pointer: coarse) {
+  .more-info, .content-container p > a:only-child { display: inline-block; padding-block: .6rem; }
 }

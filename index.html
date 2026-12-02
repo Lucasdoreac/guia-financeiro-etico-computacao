@@ -11,18 +11,23 @@
     <meta property="og:url" content="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/">
     <meta property="og:locale" content="pt_BR">
     <meta name="twitter:card" content="summary">
+    <meta name="color-scheme" content="light dark">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header>
         <h1>Guia Financeiro e Ético para Carreiras em Computação</h1>
         <p>Tome decisões de carreira informadas considerando aspectos financeiros e éticos</p>
     </header>
 
-    <nav>
+    <nav aria-label="Seções do guia">
         <ul>
-            <li><a href="#home" class="active">Início</a></li>
+            <li><a href="#home" class="active" aria-current="true">Início</a></li>
             <li><a href="#areas">Áreas da Computação</a></li>
             <li><a href="#financeiro">Perspectivas Financeiras</a></li>
             <li><a href="#etico">Considerações Éticas</a></li>
@@ -31,7 +36,7 @@
         </ul>
     </nav>
 
-    <main>
+    <main id="conteudo">
         <!-- Seção Inicial -->
         <section id="home" class="active-section">
             <div class="hero">
@@ -47,22 +52,18 @@
                 <h3>O que você vai encontrar neste guia</h3>
                 <div class="card-container">
                     <div class="card">
-                        <div class="icon">💰</div>
                         <h4>Perspectivas Financeiras</h4>
                         <p>Dados atualizados sobre salários, freelance e oportunidades em startups para diferentes áreas da computação.</p>
                     </div>
                     <div class="card">
-                        <div class="icon">⚖️</div>
                         <h4>Considerações Éticas</h4>
                         <p>Reflexões sobre impactos sociais, responsabilidade profissional e desenvolvimento tecnológico sustentável.</p>
                     </div>
                     <div class="card">
-                        <div class="icon">📈</div>
                         <h4>Tendências de Mercado</h4>
                         <p>Análises sobre as áreas em alta, tecnologias emergentes e projeções para os próximos anos.</p>
                     </div>
                     <div class="card">
-                        <div class="icon">🧭</div>
                         <h4>Caminhos de Carreira</h4>
                         <p>Diferentes trajetórias possíveis, desde grandes empresas até cooperativas e empreendedorismo.</p>
                     </div>

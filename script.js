@@ -8,10 +8,11 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             
             // Remover classe ativa de todos os links
-            navLinks.forEach(navLink => navLink.classList.remove('active'));
+            navLinks.forEach(navLink => { navLink.classList.remove('active'); navLink.removeAttribute('aria-current'); });
             
             // Adicionar classe ativa ao link clicado
             this.classList.add('active');
+            this.setAttribute('aria-current', 'true');
             
             // Obter o ID da seção a ser mostrada
             const targetId = this.getAttribute('href').substring(1);
@@ -49,8 +50,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 navLinks.forEach(navLink => {
                     if (navLink.getAttribute('href') === '#' + targetId) {
                         navLink.classList.add('active');
+                        navLink.setAttribute('aria-current', 'true');
                     } else {
                         navLink.classList.remove('active');
+                        navLink.removeAttribute('aria-current');
                     }
                 });
                 
@@ -219,9 +222,24 @@ function loadFinancialData() {
         card.appendChild(salaryTitle);
         
         const salaryList = document.createElement('ul');
+        salaryList.className = 'livro-caixa';
         data.salaries.forEach(salary => {
             const item = document.createElement('li');
-            item.textContent = salary;
+            // Lançamento do livro-caixa: rótulo, pontilhado e valor. O texto do item continua o mesmo.
+            const corte = salary.indexOf(': ');
+            if (corte === -1) {
+                item.textContent = salary;
+            } else {
+                const rotulo = document.createElement('span');
+                rotulo.textContent = salary.slice(0, corte + 1);
+                const pontilhado = document.createElement('span');
+                pontilhado.className = 'guia';
+                pontilhado.setAttribute('aria-hidden', 'true');
+                const valor = document.createElement('span');
+                valor.className = 'valor';
+                valor.textContent = salary.slice(corte + 2);
+                item.append(rotulo, ' ', pontilhado, valor);
+            }
             salaryList.appendChild(item);
         });
         card.appendChild(salaryList);
